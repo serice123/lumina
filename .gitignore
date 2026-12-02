@@ -1,0 +1,55 @@
+# 密钥与环境变量（真实密钥只放 .env，绝不入库）
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+*.local
+
+# 数据
+data/
+*.db
+*.sqlite3
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+
+# 日志
+*.log
+
+# AI Agent 协作过程的临时日志与记忆（不入库）
+.agent-teams/
+.workbuddy/
+
+# 抓取/探针产物与外部题库缓存（不入库）
+ego/
+
+# 运行时缓存与本地数据（不入库）
+backend/data/
+frontend/dist/
+__pycache__/
+*.pyc
+
+# 开发调试脚本（不入库）
+backend/scripts/probe_*.py
+backend/scripts/diag*.py
+backend/scripts/verify_*.py
+backend/scripts/cleanup*
+backend/scripts/fix_env_pw.py
+backend/scripts/reset_stats.py
+backend/test_siliconflow.py
