@@ -1,0 +1,251 @@
+/* 全局设计令牌：颜色、圆角、阴影、字体的唯一来源。
+   深浅双主题共用同一套几何 / 尺度 token，只覆盖颜色与阴影；
+   <html data-theme="light|dark"> 由 index.html 内联脚本在首屏前设置，切换 0ms。
+
+   响应式断点约定（CSS 变量无法用于 @media 条件，新代码请按此成对数值书写）：
+   xs 640（窄屏手机） · sm 768（max 写 767） · md 900（max 写 899）
+   lg 1200（min 写 1200 / max 写 1199） · xl 1440（min 写 1440 / max 写 1439）
+*/
+:root {
+  color-scheme: light;
+
+  /* --- 中性灰阶 --- */
+  --canvas: #F7F8FA;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --surface-sunken: #F1F3F6;
+  --surface-hover: #EDF0F4;
+  --border-subtle: #EDEFF3;
+  --border: #E3E7ED;
+  --border-strong: #CFD5DF;
+  --border-control: #C2CAD6;
+  --text-primary: #1B2430;
+  --text-secondary: #5A6472;
+  --text-tertiary: #7C8798;
+  --text-disabled: #B8C0CC;
+
+  /* --- 主色：降饱和靛蓝 H≈236 S≈53% --- */
+  --brand: #4E57C8;
+  --brand-hover: #5B64D6;
+  --brand-pressed: #4149B0;
+  --brand-soft: #EEF0FC;
+  --brand-border: #C9CEF2;
+  --brand-on: #FFFFFF;
+  --brand-text: #4E57C8;
+  --brand-ring: rgba(78, 87, 200, .18);
+
+  /* --- 功能色 --- */
+  --success: #12805C;  --success-soft: #E6F4EE;  --success-border: #B9DFC9;
+  --danger:  #C2453D;  --danger-soft:  #FBEBEA;  --danger-border:  #EFC7C3;
+  --warning: #A9620A;  --warning-soft: #FBF1DF;  --warning-border: #EBD6AE;
+  --warning-strong: #8A4E05;
+  --info: var(--brand-text);  --info-soft: var(--brand-soft);
+
+  /* --- 排版 --- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+               'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'SFMono-Regular', 'JetBrains Mono', 'Roboto Mono', Consolas,
+               'Liberation Mono', monospace;
+  --fs-display: 28px; --lh-display: 36px; --fw-display: 650; --ls-display: 0;
+  --fs-h1: 22px;      --lh-h1: 30px;      --fw-h1: 650;      --ls-h1: 0;
+  --fs-h2: 16px;      --lh-h2: 24px;      --fw-h2: 600;      --ls-h2: 0;
+  --fs-h3: 14px;      --lh-h3: 22px;      --fw-h3: 600;      --ls-h3: 0;
+  --fs-body: 14px;    --lh-body: 24px;    --fw-body: 400;    --ls-body: 0;
+  --fs-body-sm: 13px; --lh-body-sm: 21px; --fw-body-sm: 400; --ls-body-sm: 0;
+  --fs-caption: 12px; --lh-caption: 18px; --fw-caption: 500; --ls-caption: .01em;
+  --fs-overline: 11px;--lh-overline: 16px;--fw-overline: 600;--ls-overline: .06em;
+
+  /* --- spacing：4px 标尺 --- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px;
+
+  /* --- radius / shadow / overlay --- */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-overlay: 16px;
+  --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(16,24,40,.04);
+  --shadow-2: 0 2px 6px rgba(16,24,40,.05), 0 1px 2px rgba(16,24,40,.04);
+  --shadow-3: 0 12px 28px rgba(16,24,40,.10), 0 2px 6px rgba(16,24,40,.05);
+  --brand-shadow: 0 10px 28px rgba(78,87,200,.28);
+  --brand-shadow-hover: 0 14px 34px rgba(78,87,200,.34);
+  --danger-ring: rgba(194,69,61,.55);
+  --mask-solid: #000;
+  --overlay-mask: rgba(16,24,40,.45);
+  --focus-ring: 0 0 0 3px var(--brand-ring);
+  --skeleton-base: #F1F3F6;
+  --skeleton-highlight: #FFFFFF;
+  --scrollbar-thumb: #D7DDE6;
+
+  /* --- motion --- */
+  --dur-fast: 150ms; --dur-base: 200ms; --dur-slow: 250ms;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+
+  /* --- layout --- */
+  --sidebar-w: 220px; --sidebar-w-collapsed: 64px; --topbar-h: 64px;
+  --content-max: 1120px; --reading-max: 720px; --content-pad: 32px;
+
+  /* --- legacy aliases：迁移期保留，新代码一律引用权威语义名 --- */
+  --bg: var(--canvas);
+  --surface-soft: var(--surface-sunken);
+  --text: var(--text-primary);
+  --text-muted: var(--text-tertiary);
+  --radius-sm: var(--radius-control);
+  --radius: var(--radius-card);
+  --radius-lg: var(--radius-overlay);
+  --shadow-sm: var(--shadow-1);
+  --shadow: var(--shadow-3);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0E1116;
+  --surface: #161A21;
+  --surface-raised: #1E232C;
+  --surface-sunken: #0B0E12;
+  --surface-hover: #232A34;
+  --border-subtle: #232933;
+  --border: #2C333F;
+  --border-strong: #3B4452;
+  --border-control: #46505F;
+  --text-primary: #E8ECF2;
+  --text-secondary: #A2ACBA;
+  --text-tertiary: #7C8797;
+  --text-disabled: #4A5361;
+
+  --brand: #5B64D6;
+  --brand-hover: #6E78DE;
+  --brand-pressed: #4A52BE;
+  --brand-soft: #1E2340;
+  --brand-border: #3A4382;
+  --brand-on: #FFFFFF;
+  --brand-text: #9098EE;
+  --brand-ring: rgba(144,152,238,.22);
+
+  --success: #4CC38A; --success-soft: #16302A; --success-border: #24513F;
+  --danger:  #F0736A; --danger-soft:  #33201F; --danger-border:  #633B38;
+  --warning: #E8A94B; --warning-soft: #332818; --warning-border: #5C4626;
+  --warning-strong: #F0BE6B;
+
+  --shadow-1: 0 1px 2px rgba(0,0,0,.30);
+  --shadow-2: 0 2px 8px rgba(0,0,0,.38);
+  --shadow-3: 0 16px 36px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.35);
+  --brand-shadow: 0 10px 28px rgba(144,152,238,.22);
+  --brand-shadow-hover: 0 14px 34px rgba(144,152,238,.30);
+  --danger-ring: rgba(240,115,106,.42);
+  --overlay-mask: rgba(0,0,0,.65);
+  --skeleton-base: #1E232C;
+  --skeleton-highlight: #2A313C;
+  --scrollbar-thumb: #3B4452;
+  /* spacing / radius / type / motion / layout / --brand-on / --font-* 全部继承 :root */
+}
+
+/* 主题切换的那一帧把所有 token 动效归零，避免 color/border 的 hover 过渡在切换时拖尾 */
+html[data-theme-switching] {
+  --dur-fast: 0ms;
+  --dur-base: 0ms;
+  --dur-slow: 0ms;
+}
+
+/* Naive UI 内部动效写死毫秒值，不读 token；仅在切换帧全局归零，常态不受影响 */
+html[data-theme-switching] *,
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--canvas);
+  color: var(--text-primary);
+  font: var(--fw-body) var(--fs-body)/var(--lh-body) var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+  font-weight: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--brand-text);
+}
+
+::selection {
+  background: var(--brand-soft);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-control);
+}
+
+/* 数字统一等宽、表格化，避免跳动 */
+.num, .stat-value, .score, .timer, .q-no {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+}
+
+/* 细滚动条，避免默认粗滚动条破坏留白 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: var(--radius-control);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
