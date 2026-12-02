@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>复习与学习工具 · 风格预览 v2（待确认）</title>
+<style>
+:root {
+  color-scheme: light;
+  --canvas: #F7F8FA;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --surface-sunken: #F1F3F6;
+  --surface-hover: #EDF0F4;
+  --border-subtle: #EDEFF3;
+  --border: #E3E7ED;
+  --border-strong: #CFD5DF;
+  --border-control: #C2CAD6;
+  --text-primary: #1B2430;
+  --text-secondary: #5A6472;
+  --text-tertiary: #7C8798;
+  --text-disabled: #B8C0CC;
+  --brand: #4E57C8;
+  --brand-hover: #5B64D6;
+  --brand-pressed: #4149B0;
+  --brand-soft: #EEF0FC;
+  --brand-border: #C9CEF2;
+  --brand-on: #FFFFFF;
+  --brand-text: #4E57C8;
+  --brand-ring: rgba(78,87,200,.18);
+  --success: #12805C; --success-soft: #E6F4EE; --success-border: #B9DFC9;
+  --danger: #C2453D;  --danger-soft: #FBEBEA;  --danger-border: #EFC7C3;
+  --warning: #A9620A; --warning-soft: #FBF1DF; --warning-border: #EBD6AE;
+  --warning-strong: #8A4E05;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'SFMono-Regular', 'JetBrains Mono', 'Roboto Mono', Consolas, monospace;
+  --fs-display: 28px; --fs-h1: 22px; --fs-h2: 16px; --fs-h3: 14px;
+  --fs-body: 14px; --fs-body-sm: 13px; --fs-caption: 12px; --fs-overline: 11px;
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px;
+  --radius-control: 8px; --radius-card: 12px; --radius-overlay: 16px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(16,24,40,.04);
+  --shadow-2: 0 2px 6px rgba(16,24,40,.05), 0 1px 2px rgba(16,24,40,.04);
+  --shadow-3: 0 12px 28px rgba(16,24,40,.10), 0 2px 6px rgba(16,24,40,.05);
+  --overlay-mask: rgba(16,24,40,.45);
+  --focus-ring: 0 0 0 3px var(--brand-ring);
+  --skeleton-base: #F1F3F6; --skeleton-highlight: #FFFFFF; --scrollbar-thumb: #D7DDE6;
+  --dur-fast: 150ms; --dur-base: 200ms; --dur-slow: 250ms;
+  --ease: cubic-bezier(.4,0,.2,1); --ease-out: cubic-bezier(0,0,.2,1); --ease-in: cubic-bezier(.4,0,1,1);
+  --sidebar-w: 220px; --topbar-h: 64px; --content-max: 1120px; --reading-max: 720px;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0E1116; --surface: #161A21; --surface-raised: #1E232C;
+  --surface-sunken: #0B0E12; --surface-hover: #232A34;
+  --border-subtle: #232933; --border: #2C333F; --border-strong: #3B4452; --border-control: #46505F;
+  --text-primary: #E8ECF2; --text-secondary: #A2ACBA; --text-tertiary: #7C8797; --text-disabled: #4A5361;
+  --brand: #5B64D6; --brand-hover: #6E78DE; --brand-pressed: #4A52BE;
+  --brand-soft: #1E2340; --brand-border: #3A4382; --brand-on: #FFFFFF;
+  --brand-text: #9098EE; --brand-ring: rgba(144,152,238,.22);
+  --success: #4CC38A; --success-soft: #16302A; --success-border: #24513F;
+  --danger: #F0736A;  --danger-soft: #33201F;  --danger-border: #633B38;
+  --warning: #E8A94B; --warning-soft: #332818; --warning-border: #5C4626;
+  --warning-strong: #F0BE6B;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.30);
+  --shadow-2: 0 2px 8px rgba(0,0,0,.38);
+  --shadow-3: 0 16px 36px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.35);
+  --overlay-mask: rgba(0,0,0,.65);
+  --skeleton-base: #1E232C; --skeleton-highlight: #2A313C; --scrollbar-thumb: #3B4452;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--canvas); color: var(--text-primary);
+  font: 400 var(--fs-body)/24px var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1,h2,h3,h4,p { margin: 0; font-weight: inherit; }
+a { color: var(--brand-text); text-decoration: none; }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-control); }
+.num, .stat-value, .score, .q-no { font-family: var(--font-mono); font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0; }
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+
+/* ---------- shell ---------- */
+.topbar { position: sticky; top: 0; z-index: 20; height: var(--topbar-h); display: flex; align-items: center;
+  justify-content: space-between; gap: var(--space-4); padding: 0 var(--space-8);
+  background: var(--surface); border-bottom: 1px solid var(--border); }
+.brand { display: flex; align-items: center; gap: var(--space-3); }
+.brand-mark { width: 32px; height: 32px; border-radius: var(--radius-control); background: var(--brand);
+  color: var(--brand-on); display: grid; place-items: center; box-shadow: var(--shadow-1); }
+.brand-mark svg { width: 18px; height: 18px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.35; }
+.brand-text strong { font-size: var(--fs-h3); font-weight: 600; }
+.brand-text span { font-size: var(--fs-caption); color: var(--text-tertiary); }
+.theme-switch { display: inline-flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-3);
+  border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface);
+  color: var(--text-secondary); font-size: var(--fs-caption); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.theme-switch:hover { background: var(--surface-hover); border-color: var(--border-strong); color: var(--text-primary); }
+.shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0,1fr); max-width: 1440px; margin: 0 auto; }
+.sidenav { position: sticky; top: var(--topbar-h); align-self: start; height: calc(100vh - var(--topbar-h));
+  padding: var(--space-6) var(--space-4); border-right: 1px solid var(--border); background: var(--surface); }
+.sidenav .nav-label { font-size: var(--fs-overline); font-weight: 600; letter-spacing: .06em;
+  color: var(--text-tertiary); padding: 0 var(--space-3); margin-bottom: var(--space-2); }
+.sidenav a { display: block; padding: var(--space-2) var(--space-3); border-radius: var(--radius-control);
+  font-size: var(--fs-body-sm); color: var(--text-secondary); margin-bottom: var(--space-1);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.sidenav a:hover { background: var(--surface-hover); color: var(--text-primary); }
+.sidenav a.active { background: var(--brand-soft); color: var(--brand-text); font-weight: 600; }
+.content { min-width: 0; padding: var(--space-8) var(--space-8) var(--space-16); }
+.wrap { max-width: var(--content-max); margin: 0 auto; }
+
+/* ---------- typography helpers ---------- */
+.page-title { font-size: var(--fs-h1); font-weight: 650; line-height: 30px; letter-spacing: 0; }
+.page-desc { font-size: var(--fs-body-sm); line-height: 21px; color: var(--text-tertiary); margin-top: var(--space-1); }
+.section { margin-top: var(--space-12); scroll-margin-top: calc(var(--topbar-h) + var(--space-4)); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4);
+  padding-bottom: var(--space-3); border-bottom: 1px solid var(--border-subtle); margin-bottom: var(--space-6); }
+.section-title { font-size: var(--fs-h2); font-weight: 600; line-height: 24px; }
+.section-note { font-size: var(--fs-caption); color: var(--text-tertiary); }
+.eyebrow { font-size: var(--fs-overline); font-weight: 600; letter-spacing: .06em; color: var(--text-tertiary); }
+.lede { max-width: 720px; font-size: var(--fs-body); line-height: 1.75; color: var(--text-secondary); }
+.subhead { font-size: var(--fs-h3); font-weight: 600; margin: var(--space-8) 0 var(--space-3); }
+.hint { font-size: var(--fs-caption); color: var(--text-tertiary); }
+.mono { font-family: var(--font-mono); font-size: var(--fs-caption); }
+
+/* ---------- cards ---------- */
+.l1 { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1); padding: var(--space-6); }
+.l2 { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: var(--space-4); }
+.l3 { background: var(--surface-sunken); border-bottom: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control); padding: var(--space-3) var(--space-4); }
+.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-4); }
+.card-grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.card-title { font-size: var(--fs-h3); font-weight: 600; }
+.card-desc { font-size: var(--fs-caption); color: var(--text-tertiary); margin-top: var(--space-1); }
+
+/* ---------- color swatches ---------- */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: var(--space-3); }
+.swatch { border: 1px solid var(--border-subtle); border-radius: var(--radius-control); overflow: hidden; background: var(--surface); }
+.swatch .chip { height: 56px; border-bottom: 1px solid var(--border-subtle); }
+.swatch .meta { padding: var(--space-2) var(--space-3); }
+.swatch .name { font-size: var(--fs-caption); font-weight: 600; }
+.swatch .val { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--text-tertiary); }
+.swatch .use { font-size: var(--fs-caption); color: var(--text-tertiary); margin-top: 2px; }
+.color-row-note { margin-top: var(--space-4); font-size: var(--fs-body-sm); color: var(--text-secondary); line-height: 1.7; }
+
+/* ---------- type scale ---------- */
+.type-row { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: var(--space-4); align-items: baseline;
+  padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+.type-row:last-child { border-bottom: 0; }
+.type-tag { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--text-tertiary); }
+.t-display { font-size: var(--fs-display); font-weight: 650; line-height: 36px; }
+.t-h1 { font-size: var(--fs-h1); font-weight: 650; line-height: 30px; }
+.t-h2 { font-size: var(--fs-h2); font-weight: 600; line-height: 24px; }
+.t-h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 22px; }
+.t-body { font-size: var(--fs-body); font-weight: 400; line-height: 24px; }
+.t-sm { font-size: var(--fs-body-sm); font-weight: 400; line-height: 21px; }
+.t-caption { font-size: var(--fs-caption); font-weight: 500; line-height: 18px; letter-spacing: .01em; }
+.t-overline { font-size: var(--fs-overline); font-weight: 600; line-height: 16px; letter-spacing: .06em; }
+
+/* ---------- spacing / radius / shadow / motion ---------- */
+.space-row { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-2) 0; }
+.space-name { width: 160px; font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--text-secondary); }
+.space-bar { height: 12px; border-radius: 3px; background: var(--brand-soft); border-left: 3px solid var(--brand); }
+.space-val { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--text-tertiary); }
+.radius-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; }
+.radius-item { text-align: center; }
+.radius-box { width: 96px; height: 64px; background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--text-tertiary); }
+.shadow-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-4); }
+.shadow-box { height: 92px; border-radius: var(--radius-card); background: var(--surface-raised);
+  display: grid; place-items: center; font-size: var(--fs-caption); color: var(--text-secondary); }
+.motion-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-4); }
+.motion-demo { height: 64px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface);
+  display: grid; place-items: center; font-size: var(--fs-caption); color: var(--text-secondary); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-base) var(--ease), color var(--dur-fast) var(--ease); }
+.motion-demo:hover { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand-text); }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 36px;
+  padding: 0 var(--space-4); border-radius: var(--radius-control); font-size: var(--fs-body); font-weight: 600;
+  border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease); }
+.btn-primary { background: var(--brand); border-color: var(--brand); color: var(--brand-on); }
+.btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+.btn-primary:active { background: var(--brand-pressed); border-color: var(--brand-pressed); }
+.btn-secondary { background: var(--surface); border-color: var(--border); color: var(--text-primary); }
+.btn-secondary:hover { background: var(--surface-sunken); border-color: var(--border-strong); }
+.btn-secondary:active { background: var(--surface-hover); }
+.btn-text { background: transparent; border-color: transparent; color: var(--text-secondary); height: 30px; padding: 0 var(--space-2); }
+.btn-text:hover { background: var(--surface-sunken); color: var(--text-primary); }
+.btn-text:active { background: var(--surface-hover); }
+.btn.is-disabled { background: var(--brand-soft); border-color: transparent; color: var(--text-disabled); pointer-events: none; }
+.btn-secondary.is-disabled { background: var(--surface); border-color: var(--border-subtle); color: var(--text-disabled); }
+.btn-text.is-disabled { background: transparent; color: var(--text-disabled); }
+.btn-danger { background: var(--surface); border-color: var(--border); color: var(--danger); }
+.btn-danger:hover { background: var(--danger-soft); border-color: var(--danger-border); }
+.btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.state-label { font-size: var(--fs-caption); color: var(--text-tertiary); width: 72px; flex: none; }
+.state-line { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-subtle); }
+.state-line:last-child { border-bottom: 0; }
+
+/* ---------- form ---------- */
+.field { display: grid; gap: var(--space-1); }
+.field label { font-size: var(--fs-caption); color: var(--text-secondary); font-weight: 500; }
+.input { height: 36px; padding: 0 var(--space-3); border: 1px solid var(--border-control);
+  border-radius: var(--radius-control); background: var(--surface); color: var(--text-primary);
+  font-size: var(--fs-body); transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease); }
+.input:hover { border-color: var(--border-strong); }
+.input:focus { border-color: var(--brand); box-shadow: var(--focus-ring); outline: none; }
+.input.is-error { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
+.input.is-disabled { background: var(--surface-sunken); border-color: var(--border-subtle); color: var(--text-disabled); }
+.input::placeholder { color: var(--text-tertiary); }
+.help-error { font-size: var(--fs-caption); color: var(--danger); }
+.select-shell { position: relative; }
+.select-shell svg { position: absolute; right: 12px; top: 10px; width: 16px; height: 16px; color: var(--text-tertiary); pointer-events: none; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-3); }
+
+/* ---------- tags / status / table ---------- */
+.tag { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 var(--space-2);
+  border-radius: var(--radius-pill); font-size: var(--fs-caption); font-weight: 500; }
+.tag-neutral { background: var(--surface-sunken); border: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.tag-brand { background: var(--brand-soft); color: var(--brand-text); }
+.tag-success { background: var(--success-soft); color: var(--success); }
+.tag-danger { background: var(--danger-soft); color: var(--danger); }
+.tag-warning { background: var(--warning-soft); color: var(--warning-strong); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-body-sm); }
+.tbl th { height: 40px; text-align: left; padding: 0 var(--space-4); font-size: var(--fs-caption);
+  font-weight: 600; letter-spacing: .02em; color: var(--text-tertiary); border-bottom: 1px solid var(--border-subtle); }
+.tbl td { height: 52px; padding: 0 var(--space-4); border-bottom: 1px solid var(--border-subtle); color: var(--text-primary); }
+.tbl tbody tr { transition: background-color var(--dur-fast) var(--ease); }
+.tbl tbody tr:hover { background: var(--surface-sunken); }
+.tbl tbody tr.selected { background: var(--brand-soft); box-shadow: inset 2px 0 0 var(--brand); }
+.tbl .cell-main { font-weight: 500; }
+.tbl .cell-sub { font-size: var(--fs-caption); color: var(--text-tertiary); }
+.tbl .right { text-align: right; }
+
+/* ---------- feedback ---------- */
+.feedback-correct { border-left: 3px solid var(--success); background: var(--success-soft);
+  border-radius: var(--radius-control); padding: var(--space-3) var(--space-4);
+  display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-body); color: var(--success); }
+.feedback-wrong { border-left: 3px solid var(--danger); border: 1px solid var(--danger-border);
+  border-left-width: 3px; background: var(--danger-soft); border-radius: var(--radius-control);
+  padding: var(--space-3) var(--space-4); display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--fs-body); color: var(--danger); }
+.ico { width: 16px; height: 16px; flex: none; }
+
+/* ---------- question card / flashcard / progress / empty / skeleton / toast ---------- */
+.q-card { max-width: var(--reading-max); }
+.q-no { font-size: var(--fs-caption); color: var(--text-tertiary); }
+.q-stem { font-size: var(--fs-h2); font-weight: 600; line-height: 1.7; margin-top: var(--space-2); }
+.q-options { display: grid; gap: var(--space-2); margin-top: var(--space-5); }
+.q-option { height: 38px; display: flex; align-items: center; gap: var(--space-2); padding: 0 14px;
+  border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface);
+  font-size: var(--fs-body); transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.q-option:hover { background: var(--surface-sunken); border-color: var(--border-strong); }
+.q-option.selected { background: var(--brand-soft); border-color: var(--brand); box-shadow: inset 2px 0 0 var(--brand); }
+.q-option.correct { background: var(--success-soft); border-color: var(--success); }
+.q-option.wrong { background: var(--danger-soft); border-color: var(--danger); }
+.answer-toggle { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-5);
+  font-size: var(--fs-h3); font-weight: 600; color: var(--brand-text); cursor: pointer;
+  background: transparent; border: 0; padding: 0; }
+.answer-body { margin-top: var(--space-3); display: none; }
+.answer-body.open { display: block; animation: fadeSlide var(--dur-base) var(--ease-out); }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.score { font-size: var(--fs-display); font-weight: 650; line-height: 36px; }
+.fb-sections { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.fb-sec { border-top: 1px solid var(--border-subtle); padding-top: var(--space-3); }
+.fb-sec .fb-label { font-size: var(--fs-caption); font-weight: 600; color: var(--text-tertiary); margin-bottom: var(--space-1); }
+.fb-sec .fb-text { font-size: var(--fs-body); line-height: 1.75; color: var(--text-secondary); }
+
+.flash { position: relative; width: min(100%, 480px); height: 240px; border-radius: var(--radius-card);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-1);
+  padding: var(--space-6); cursor: pointer; overflow: hidden; }
+.flash-face { position: absolute; inset: 0; padding: var(--space-6); display: flex; flex-direction: column;
+  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); }
+.flash-front { opacity: 1; }
+.flash-back { opacity: 0; transform: translateY(4px); pointer-events: none; }
+.flash.flipped .flash-front { opacity: 0; transform: translateY(4px); pointer-events: none; }
+.flash.flipped .flash-back { opacity: 1; transform: none; pointer-events: auto; }
+.flash-term { font-size: var(--fs-h1); font-weight: 650; line-height: 30px; }
+.flash-phonetic { font-family: var(--font-mono); font-size: var(--fs-body-sm); color: var(--text-tertiary); margin-top: var(--space-1); }
+.flash-def { font-size: var(--fs-h2); line-height: 1.7; }
+.flash-example { font-size: var(--fs-body); line-height: 1.7; color: var(--text-secondary); margin-top: var(--space-3); }
+.speak-btn { position: absolute; right: var(--space-6); bottom: var(--space-6); width: 32px; height: 32px;
+  border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-secondary); display: grid; place-items: center; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.speak-btn:hover { background: var(--brand-soft); color: var(--brand-text); border-color: var(--brand-border); }
+.speak-btn svg { width: 16px; height: 16px; }
+.flash-hint { font-size: var(--fs-caption); color: var(--text-tertiary); margin-top: auto; }
+
+.progress { height: 4px; border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--brand); border-radius: var(--radius-pill);
+  transition: width var(--dur-slow) var(--ease); }
+.progress.thin { height: 2px; } .progress.thick { height: 6px; }
+
+.empty { text-align: center; padding: var(--space-16) 0; }
+.empty-ico { width: 64px; height: 64px; margin: 0 auto var(--space-5); border-radius: var(--radius-overlay);
+  background: var(--surface-sunken); display: grid; place-items: center; color: var(--text-tertiary); }
+.empty-ico svg { width: 40px; height: 40px; }
+.empty-title { font-size: var(--fs-h2); font-weight: 600; color: var(--text-secondary); }
+.empty-desc { font-size: var(--fs-body-sm); line-height: 1.6; color: var(--text-tertiary); margin-top: var(--space-1); }
+.empty .btn { margin-top: var(--space-5); }
+.skeleton-line { height: 12px; border-radius: 4px; background: var(--skeleton-base); margin-bottom: var(--space-3); animation: breathe 1.4s var(--ease) infinite; }
+@keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
+.toast { display: flex; align-items: center; gap: var(--space-2); border-left: 3px solid var(--brand-text);
+  background: var(--surface-raised); border-top: 1px solid var(--border); border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-3);
+  padding: var(--space-3) var(--space-4); font-size: var(--fs-body); max-width: 360px; }
+.toast.success { border-left-color: var(--success); } .toast.danger { border-left-color: var(--danger); }
+.modal { background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-overlay);
+  box-shadow: var(--shadow-3); padding: var(--space-6); max-width: 480px; }
+.modal-head { font-size: var(--fs-h2); font-weight: 600; padding-bottom: var(--space-3); border-bottom: 1px solid var(--border-subtle); }
+.modal-body { padding: var(--space-4) 0; font-size: var(--fs-body); line-height: 1.7; color: var(--text-secondary); }
+.modal-foot { display: flex; justify-content: flex-end; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--border-subtle); }
+
+/* ---------- wireframes ---------- */
+.wire { border: 1px dashed var(--border-strong); border-radius: var(--radius-card); padding: var(--space-4);
+  background: var(--surface-sunken); font-family: var(--font-mono); font-size: var(--fs-caption);
+  line-height: 1.65; color: var(--text-secondary); white-space: pre; overflow-x: auto; }
+
+/* ---------- misc ---------- */
+.callout { border-left: 3px solid var(--brand); background: var(--brand-soft); border-radius: var(--radius-control);
+  padding: var(--space-3) var(--space-4); font-size: var(--fs-body-sm); line-height: 1.7; color: var(--text-secondary); }
+.pill-note { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-caption); color: var(--text-tertiary); }
+.foot { margin-top: var(--space-12); padding-top: var(--space-4); border-top: 1px solid var(--border-subtle);
+  font-size: var(--fs-caption); color: var(--text-tertiary); }
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidenav { display: none; }
+  .content { padding: var(--space-6) var(--space-4) var(--space-12); }
+  .topbar { padding: 0 var(--space-4); }
+  .card-grid, .shadow-row, .motion-row { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 6.6C10.4 5.3 8.1 4.6 4 4.6v13c4.1 0 6.4.7 8 2 1.6-1.3 3.9-2 8-2v-13c-4.1 0-6.4.7-8 2z"/>
+        <path d="M12 6.6v13"/>
+      </svg>
+    </div>
+    <div class="brand-text"><strong>复习与学习</strong><span>风格预览 v2 · 待确认</span></div>
+  </div>
+  <button class="theme-switch" id="themeToggle" type="button" aria-label="切换深浅主题">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>
+      <circle cx="12" cy="12" r="4"/>
+    </svg>
+    <span id="themeLabel">浅色</span>
+  </button>
+</header>
+
+<div class="shell">
+  <aside class="sidenav">
+    <div class="nav-label">DESIGN SYSTEM</div>
+    <a href="#overview" class="active">0 · 定位与原则</a>
+    <a href="#color">1 · 色彩 Token</a>
+    <a href="#type">2 · 字号阶梯</a>
+    <a href="#space">3 · 间距 / 圆角</a>
+    <a href="#motion">4 · 阴影 / 动效</a>
+    <a href="#component">5 · 组件状态</a>
+    <a href="#pattern">6 · 关键模式</a>
+    <a href="#wireframe">7 · 页面线框</a>
+  </aside>
+
+  <main class="content">
+    <div class="wrap">
+
+      <section id="overview">
+        <div class="eyebrow">POSITIONING</div>
+        <h1 class="page-title">安静的桌面阅读器</h1>
+        <p class="page-desc">让界面退到内容之后 · 单用户自用 · 深浅双主题 · 待风格确认后进入 Vue 3 实现</p>
+        <div class="l1" style="margin-top:var(--space-6)">
+          <p class="lede">不是后台管理系统，也不是学生作业。差别不在配色，而在<strong style="color:var(--text-primary);font-weight:600">信息主角是文字与结论，不是控件与数据格</strong>：阅读区限宽 720px、正文行高 ≥1.7、导航与工具栏不用彩色填充、首屏彩色像素 ≤5%。层级由「背景明度差 + 1px 边框 + 极轻阴影」三者同时表达，尺度全部走 token，动效只解释状态、不表演。</p>
+          <div class="card-grid" style="margin-top:var(--space-6)">
+            <div class="l2"><div class="card-title">1 · 以文字为中心</div><div class="card-desc">阅读区 ≤720px · 行高 ≥1.7 · 彩色 ≤5%</div></div>
+            <div class="l2"><div class="card-title">2 · 三层明度 + 一色强调</div><div class="card-desc">彩色只出现在主按钮 / 选中 / 进度 / 对错反馈</div></div>
+            <div class="l2"><div class="card-title">3 · 尺度系统先于修饰</div><div class="card-desc">同类元素间距唯一值，禁止散值</div></div>
+            <div class="l2"><div class="card-title">4 · 动效是状态说明</div><div class="card-desc">150 / 200 / 250ms，零回弹、零旋转</div></div>
+            <div class="l2"><div class="card-title">5 · 双主题同一结构</div><div class="card-desc">几何尺度不变，只换颜色与阴影，切换 0ms</div></div>
+            <div class="l2"><div class="card-title">卡片分三级</div><div class="card-desc">L1 主卡 / L2 次卡 / L3 内嵌，禁止全站同款</div></div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:var(--space-4)">本页本身就是规范的自检样例：所有色值、字号、间距、圆角、阴影、动效均引用上方 CSS 变量。右上角切换主题可验证深色是「同一套结构的另一种明度」——切换瞬时完成，没有全屏颜色渐变。</div>
+      </section>
+
+      <section id="color" class="section">
+        <div class="section-head"><h2 class="section-title">1 · 色彩 Token</h2><span class="section-note">1 个主色系 + 中性灰阶 + 3 组语义色</span></div>
+        <div class="subhead">中性灰阶（浅色 / 深色）</div>
+        <div class="swatches" id="swatchNeutral"></div>
+        <div class="subhead">主色 · 降饱和靛蓝 H≈236 S≈53%</div>
+        <div class="swatches" id="swatchBrand"></div>
+        <div class="subhead">功能色（仅用于正确 / 错误 / 待复习）</div>
+        <div class="swatches" id="swatchFunc"></div>
+        <p class="color-row-note">现有 <span class="mono">#4a6cf7</span>（H≈225, S≈91%）是「默认 SaaS 蓝」，替换为 <span class="mono">#4E57C8</span>；品牌标 <span class="mono">linear-gradient(145deg,#5c7bf9,#3b5be0)</span> 与彩色投影删除，改为纯色 <span class="mono">--brand</span> + 白色线性图标。深色 soft 底用实色深底而非半透明彩色，避免光晕。</p>
+        <div class="subhead">状态编码（不依赖颜色单独表意）</div>
+        <div class="l2 card-grid two">
+          <div>
+            <div class="tag tag-neutral"><span class="dot"></span>中性 · 6px 点 + 12px 文字 + 22px pill</div>
+            <div style="margin-top:var(--space-3)" class="tag tag-brand">选中 / 进行中</div>
+          </div>
+          <div>
+            <div class="feedback-correct">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              正确 · 左 3px 实条 + ✓ 图标 + 文字
+            </div>
+            <div class="feedback-wrong" style="margin-top:var(--space-2)">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              错误 · 左 3px 实条 + 全框描边 + ✕ 图标 + 文字
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="type" class="section">
+        <div class="section-head"><h2 class="section-title">2 · 字号阶梯</h2><span class="section-note">8 级定义 / 常规页面只用 4 主级</span></div>
+        <div class="l1">
+          <div class="type-row"><span class="type-tag">display 28/650</span><span class="t-display num">86</span></div>
+          <div class="type-row"><span class="type-tag">h1 22/650</span><span class="t-h1">知识库</span></div>
+          <div class="type-row"><span class="type-tag">h2 16/600</span><span class="t-h2">请解释 ReAct 中 Thought 与 Action 的关系</span></div>
+          <div class="type-row"><span class="type-tag">h3 14/600</span><span class="t-h3">资料列表</span></div>
+          <div class="type-row"><span class="type-tag">body 14/400</span><span class="t-body">提交后模型会返回得分、解析、改进建议与原文出处，可一键跳回原文上下文。</span></div>
+          <div class="type-row"><span class="type-tag">body-sm 13/400</span><span class="t-sm">拖拽文件到此处，或点击上传 · 支持 md / pdf / docx</span></div>
+          <div class="type-row"><span class="type-tag">caption 12/500</span><span class="t-caption">AI Agent 系统设计 · 第 12 页 · 共 24 题</span></div>
+          <div class="type-row"><span class="type-tag">overline 11/600</span><span class="t-overline">SECTION / 01</span></div>
+        </div>
+        <p class="color-row-note">中文标题 <span class="mono">letter-spacing: 0</span>（禁止负字距，现有 <span class="mono">-0.02em / -0.03em</span> 会让汉字笔画相挤）；中文正文行高 ≥1.7；字重只用 400 / 500 / 600，仅 ≥22px 允许 650；数字统一 <span class="mono">tabular-nums</span> + 等宽栈，避免表格跳动。</p>
+      </section>
+
+      <section id="space" class="section">
+        <div class="section-head"><h2 class="section-title">3 · 间距与圆角</h2><span class="section-note">4px 标尺 · 同类元素唯一值</span></div>
+        <div class="card-grid two">
+          <div class="l1"><div class="card-title" style="margin-bottom:var(--space-4)">Spacing</div><div id="spaceRows"></div></div>
+          <div class="l1">
+            <div class="card-title" style="margin-bottom:var(--space-4)">Radius（唯一合法用途）</div>
+            <div class="radius-row">
+              <div class="radius-item"><div class="radius-box" style="border-radius:var(--radius-control)">8</div><div class="hint" style="margin-top:6px">控件</div></div>
+              <div class="radius-item"><div class="radius-box" style="border-radius:var(--radius-card)">12</div><div class="hint" style="margin-top:6px">所有卡片</div></div>
+              <div class="radius-item"><div class="radius-box" style="border-radius:var(--radius-overlay)">16</div><div class="hint" style="margin-top:6px">浮层</div></div>
+              <div class="radius-item"><div class="radius-box" style="border-radius:var(--radius-pill)">999</div><div class="hint" style="margin-top:6px">标签 / 进度</div></div>
+            </div>
+            <p class="hint" style="margin-top:var(--space-4);line-height:1.7">现有 themeOverrides 里 6 / 9 / 10 / 11 / 14 五个圆角值随机使用，方案不是改数值，而是给每个值单一语义归属。卡片间距 16、主卡内边距 24、次卡 16、表单项 12、区块 32、内容区 32。</p>
+          </div>
+        </div>
+        <div class="subhead">卡片三级层次（禁止所有卡片长得一样）</div>
+        <div class="card-grid">
+          <div class="l1"><div class="card-title">L1 主卡片</div><div class="card-desc">surface + 1px border + shadow-1 + padding 24</div><div class="hint" style="margin-top:var(--space-3)">题目卡 / 作答区 / 反馈卡 / 闪卡</div></div>
+          <div class="l2"><div class="card-title">L2 次卡片</div><div class="card-desc">surface + border-subtle + 无阴影 + padding 16</div><div class="hint" style="margin-top:var(--space-3)">stat-card / .panel / 信息面板</div></div>
+          <div class="l3"><div class="card-title">L3 内嵌 / 列表行</div><div class="card-desc">sunken + 仅底部 1px 线 + 无阴影</div><div class="hint" style="margin-top:var(--space-3)">解析块 / 出处引用 / 列表行</div></div>
+        </div>
+      </section>
+
+      <section id="motion" class="section">
+        <div class="section-head"><h2 class="section-title">4 · 阴影与动效</h2><span class="section-note">极轻投影 · 150 / 200 / 250ms</span></div>
+        <div class="card-grid">
+          <div class="shadow-box" style="box-shadow:var(--shadow-1)">shadow-1 · 主卡默认</div>
+          <div class="shadow-box" style="box-shadow:var(--shadow-2)">shadow-2 · 主卡 hover</div>
+          <div class="shadow-box" style="box-shadow:var(--shadow-3)">shadow-3 · 弹窗 / 下拉 / Toast</div>
+        </div>
+        <div class="motion-row" style="margin-top:var(--space-4)">
+          <div class="motion-demo">150ms · hover 颜色与边框</div>
+          <div class="motion-demo" style="transition-duration:var(--dur-base)">200ms · 展开 / Toast / 离场</div>
+          <div class="motion-demo" style="transition-duration:var(--dur-slow)">250ms · 页面进入 / 闪卡 / 反馈</div>
+        </div>
+        <p class="color-row-note">缓动 <span class="mono">cubic-bezier(.4,0,.2,1)</span> 无回弹；禁止旋转（含 3D 翻卡、chevron 旋转、旋转 spinner）、弹跳、闪烁、shake、计数滚动、<span class="mono">transition: all</span>。现有 <span class="mono">main.css</span> 的 <span class="mono">page-in</span> 动画与 <span class="mono">&lt;Transition page-fade&gt;</span> 是两套动画叠加，会造成双重位移，须删除其一。主题切换 0ms。</p>
+      </section>
+
+      <section id="component" class="section">
+        <div class="section-head"><h2 class="section-title">5 · 组件与状态</h2><span class="section-note">default / hover / active / disabled / loading / error / empty</span></div>
+
+        <div class="subhead">按钮三级</div>
+        <div class="l1">
+          <div class="state-line"><span class="state-label">default</span><button class="btn btn-primary">确认开始</button><button class="btn btn-secondary">重新选题</button><button class="btn btn-text">跳回原文</button><button class="btn btn-danger">删除文档</button></div>
+          <div class="state-line"><span class="state-label">disabled</span><button class="btn btn-primary is-disabled">确认开始</button><button class="btn btn-secondary is-disabled">重新选题</button><button class="btn btn-text is-disabled">跳回原文</button></div>
+          <div class="state-line"><span class="state-label">loading</span><button class="btn btn-primary" aria-busy="true">处理中…</button><button class="btn btn-secondary">处理中…</button></div>
+          <div class="state-line"><span class="state-label">focus</span><button class="btn btn-secondary" style="box-shadow:var(--focus-ring);border-color:var(--brand-border)">重新选题</button><span class="hint">3px 柔和 focus 环，不描硬边</span></div>
+        </div>
+        <p class="hint" style="margin-top:var(--space-2);line-height:1.7">hover / active 请把鼠标移到上面按钮上体验（150ms）。loading 不使用旋转 spinner，用静态文字态或按钮内 2px 水平 indeterminate 条；disabled 用 <span class="mono">--text-disabled</span> 而非整体 opacity。</p>
+
+        <div class="subhead">输入 / 下拉 / 校验</div>
+        <div class="l1">
+          <div class="form-grid">
+            <div class="field"><label>按学习时间</label><div class="select-shell"><input class="input" value="本周" readonly /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+            <div class="field"><label>题干搜索</label><input class="input" placeholder="搜索题干 / 答案" /></div>
+            <div class="field"><label>错误态</label><input class="input is-error" value="not-a-date" /><span class="help-error">请输入有效日期</span></div>
+            <div class="field"><label>禁用态</label><input class="input is-disabled" value="生成完成后可编辑" readonly /></div>
+          </div>
+          <div style="margin-top:var(--space-4)" class="l3">
+            <span class="hint">下拉浮层</span> · surface-raised + 1px border + shadow-3 · 行高 34 · 选中 bg <span class="mono">--brand-soft</span> + ✓ 线性图标 · 无旋转 chevron
+          </div>
+        </div>
+
+        <div class="subhead">标签 / 表格 / 列表</div>
+        <div class="l1" style="padding:0;overflow:hidden">
+          <div style="padding:var(--space-4);border-bottom:1px solid var(--border-subtle)">
+            <span class="tag tag-neutral"><span class="dot"></span>待解析</span>
+            <span class="tag tag-brand" style="margin-left:8px">生成中</span>
+            <span class="tag tag-success" style="margin-left:8px">已完成</span>
+            <span class="tag tag-warning" style="margin-left:8px">已暂停</span>
+            <span class="tag tag-danger" style="margin-left:8px">失败</span>
+            <span class="tag tag-success" style="margin-left:8px">已掌握</span>
+          </div>
+          <table class="tbl">
+            <thead><tr><th>文件名</th><th>学习时间</th><th>解析</th><th>生成</th><th class="right num">题量</th></tr></thead>
+            <tbody>
+              <tr class="selected"><td><div class="cell-main">AI Agent 系统设计.md</div><div class="cell-sub">MD · 2026-11-20</div></td><td class="num">2026-11-20</td><td><span class="tag tag-success">已入库</span></td><td><span class="tag tag-success">已完成</span></td><td class="right num">24</td></tr>
+              <tr><td><div class="cell-main">ReAct 论文笔记.pdf</div><div class="cell-sub">PDF · 2026-11-22</div></td><td class="num">2026-11-22</td><td><span class="tag tag-success">已切分</span></td><td><span class="tag tag-brand">生成中</span></td><td class="right num">8</td></tr>
+              <tr><td><div class="cell-main">术语表.docx</div><div class="cell-sub">DOCX · 未设置</div></td><td class="num">未设置</td><td><span class="tag tag-neutral">待解析</span></td><td><span class="tag tag-warning">已暂停</span></td><td class="right num">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint" style="margin-top:var(--space-2);line-height:1.7">行高 52 / 表头 40 / padding 0 16 / 仅底部 1px 行线 / 无竖线无斑马纹 / 表头无底色 / hover <span class="mono">--surface-sunken</span> / selected 左 2px 主色。把鼠标移到行上验证 hover。</p>
+
+        <div class="subhead">空状态 / 骨架屏 / Toast / 弹窗</div>
+        <div class="card-grid">
+          <div class="l2 empty" style="padding:var(--space-8) var(--space-4)">
+            <div class="empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10.4 5.3 8.1 4.6 4 4.6v13c4.1 0 6.4.7 8 2 1.6-1.3 3.9-2 8-2v-13c-4.1 0-6.4.7-8 2z"/><path d="M12 6.6v13"/></svg></div>
+            <div class="empty-title">还没有资料</div>
+            <div class="empty-desc">拖拽或上传一份文档开始吧</div>
+            <button class="btn btn-secondary">选择文件</button>
+          </div>
+          <div class="l2">
+            <div class="card-title" style="margin-bottom:var(--space-4)">加载骨架屏</div>
+            <div class="skeleton-line" style="width:88%"></div>
+            <div class="skeleton-line" style="width:100%"></div>
+            <div class="skeleton-line" style="width:72%"></div>
+            <div class="skeleton-line" style="width:60%;margin-bottom:0"></div>
+            <p class="hint" style="margin-top:var(--space-4);line-height:1.7">1.4s 低频 opacity 呼吸（1→0.6→1），无扫光渐变；reduced-motion 下退化为静态块。</p>
+          </div>
+          <div class="l2">
+            <div class="card-title" style="margin-bottom:var(--space-4)">Toast / 弹窗</div>
+            <div class="toast success" style="margin-bottom:var(--space-4)">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              文档已解析完成，共 24 题
+            </div>
+            <div class="modal" style="box-shadow:var(--shadow-2)">
+              <div class="modal-head">删除文档</div>
+              <div class="modal-body">确定删除「ReAct 论文笔记.pdf」？题目、错题与术语会一并清除。</div>
+              <div class="modal-foot"><button class="btn btn-text">取消</button><button class="btn btn-danger">删除</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pattern" class="section">
+        <div class="section-head"><h2 class="section-title">6 · 关键交互模式</h2><span class="section-note">题目卡 / 反馈分区 / 闪卡 / 进度</span></div>
+        <div class="card-grid two">
+          <div class="l1 q-card">
+            <div class="q-no num">Q03 / 10</div>
+            <div class="q-stem">请解释 ReAct 中 Thought 与 Action 的关系，并说明 Observation 在循环中的作用。</div>
+            <div class="q-options">
+              <div class="q-option selected">A · Thought 决定下一步调用哪个工具</div>
+              <div class="q-option">B · Action 由 Observation 直接生成</div>
+              <div class="q-option correct">C · Observation 作为下一轮 Thought 的输入</div>
+              <div class="q-option wrong">D · 三者互不依赖</div>
+            </div>
+            <button class="answer-toggle" id="answerToggle" type="button" aria-expanded="false">
+              <svg class="ico" id="answerIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              答案与解析
+            </button>
+            <div class="answer-body" id="answerBody">
+              <div class="l3">
+                <div class="fb-sec"><div class="fb-label">得分</div><div class="score num">72</div></div>
+                <div class="fb-sec"><div class="fb-label">解析</div><div class="fb-text">Thought 负责推理与规划，Action 执行工具调用，Observation 把环境反馈带回下一轮推理。</div></div>
+                <div class="fb-sec"><div class="fb-label">建议</div><div class="fb-text">补充「循环终止条件」与「最大步数」两点可使答案更完整。</div></div>
+                <div class="fb-sec"><div class="fb-label">出处</div><div class="fb-text"><a href="#wireframe">AI Agent 系统设计 · 第 12 页 · 第 3 段</a></div></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="flash" id="flashCard" role="button" tabindex="0" aria-label="闪卡，点击或按回车翻面">
+              <div class="flash-face flash-front">
+                <div style="display:flex;gap:6px"><span class="tag tag-brand">术语</span><span class="tag tag-neutral">Agent 架构</span></div>
+                <div class="flash-term" style="margin-top:var(--space-6)">ReAct</div>
+                <div class="flash-phonetic">/riˈækt/</div>
+                <div class="flash-hint">点击翻面 · Enter / Space</div>
+                <button class="speak-btn" type="button" aria-label="播放发音" onclick="event.stopPropagation()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5a4 4 0 0 1 0 5M19.5 7a7.5 7.5 0 0 1 0 10"/></svg>
+                </button>
+              </div>
+              <div class="flash-face flash-back">
+                <div class="flash-def">一种把推理（Reasoning）与行动（Acting）交替进行的 Agent 框架，通过 Thought → Action → Observation 循环逐步求解。</div>
+                <div class="flash-example">例：先判断需要查询天气，再调用天气工具，最后把返回结果纳入下一步推理。</div>
+                <div class="flash-hint">12 / 40 · 再次点击返回正面</div>
+              </div>
+            </div>
+            <div style="margin-top:var(--space-4)" class="l2">
+              <div class="hint" style="margin-bottom:var(--space-2)">解析进度 · width 250ms 过渡</div>
+              <div class="progress"><i style="width:68%"></i></div>
+              <div style="margin-top:var(--space-3)" class="hint">闪卡进度 · 2px</div>
+              <div class="progress thin" style="margin-top:6px"><i style="width:30%"></i></div>
+              <div style="margin-top:var(--space-3)" class="hint">页面级 · 6px</div>
+              <div class="progress thick" style="margin-top:6px"><i style="width:45%"></i></div>
+            </div>
+            <p class="hint" style="margin-top:var(--space-4);line-height:1.7">闪卡翻面用 250ms 正反面 opacity 交叉淡入 + translateY(4px)，<strong style="color:var(--text-primary)">不用 3D 旋转</strong>；发音按钮 32px 圆形文字按钮，明显但不抢戏。答案与解析默认收起，展开 200ms。点一下题目卡的「答案与解析」和闪卡体验。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="wireframe" class="section">
+        <div class="section-head"><h2 class="section-title">7 · 关键页面线框</h2><span class="section-note">知识库 / 练习 / 题目复习 + 术语 / 统计要点</span></div>
+        <style>
+          .matrix { width: 100%; border-collapse: collapse; font-size: var(--fs-caption); }
+          .matrix th { text-align: left; padding: var(--space-2) var(--space-3); font-size: var(--fs-overline);
+            font-weight: 600; letter-spacing: .06em; color: var(--text-tertiary); border-bottom: 1px solid var(--border-subtle); }
+          .matrix td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border-subtle);
+            vertical-align: top; color: var(--text-secondary); line-height: 1.7; }
+          .matrix td:first-child { color: var(--text-primary); font-weight: 500; white-space: nowrap; }
+          .matrix tbody tr { transition: background-color var(--dur-fast) var(--ease); }
+          .matrix tbody tr:hover { background: var(--surface-sunken); }
+          .wf-title { font-size: var(--fs-h3); font-weight: 600; margin-bottom: var(--space-2); }
+          .wf-note { font-size: var(--fs-caption); color: var(--text-tertiary); line-height: 1.7; margin-bottom: var(--space-3); }
+        </style>
+
+        <div class="l1" style="margin-bottom:var(--space-4)">
+          <div class="wf-title">全局应用壳 · 三区划界</div>
+          <div class="wf-note">导航区 = Sidebar(--sidebar-w 220) + Topbar(64)，用 surface 明度差 + 1px --border 划界；内容区 max 1120 / pad 32，纯阅读收敛 --reading-max 720；辅助区 = 桌面右侧停靠栏 w560 / 页内计数与预估，与内容区以 1px 线或明度差划界，不叠第二道边框。</div>
+          <pre class="wire">┌─ Sidebar 220 ────────┐┌─ Topbar 64 ──────────────────────────────────────────────┐
+│ --surface            ││ 位置 --fs-caption            [主题切换] [单用户]          │
+│ 右 1px --border      │├─ 1px --border ──────────────────────────────────────────────┤
+│ 导航项 h52           ││ 内容区  max 1120 · pad 32 · 居中                          │
+│ selected:            ││   阅读/作答 → 720 居中 · 行高 ≥1.7                        │
+│  --brand-soft        ││   管理型页面 → 用满 1120                                  │
+│  + 左 2px --brand    ││                                                              │
+│ 图标 16 线性 1.5     ││ 辅助区：右侧停靠栏 560（xl/lg） / 计数 / 预估 / Toast     │
+└──────────────────────┘└────────────────────────────────────────────────────────────┘</pre>
+        </div>
+
+        <div class="l1" style="margin-bottom:var(--space-4)">
+          <div class="wf-title">页面一 · 知识库 /knowledge　<span class="hint">每屏唯一 L1 = 拖拽上传区</span></div>
+          <div class="wf-note">现状 4 个 stat-card、上传区、列表面板长得一样且行内 6 个按钮拥挤；改为主次三级 + 1 主操作 + ⋯ 更多 + 12 状态收敛为 6 类用户态。</div>
+          <pre class="wire">┌ page-head ───────────────────────────────── mb=--space-8(32) ─┐
+│ 知识库  --fs-h1 22/650                                         │
+│ 管理学习资料与题目生成进度  --fs-body --text-secondary         │
+├ stat-row  gap=16 ─────────────────────────── mb=32 ────────────┤
+│┌ L2 ─────────┐┌ L2 ─────────┐┌ L2 ─────────┐┌ L2 ──────────┐ │
+││资料     [数] ││题目总数 [数] ││已完成   [数] ││处理中   [数]  │ │
+││--fs-overline││22/650 tabular││              ││12px note      │ │
+│└ surface + 1px --border-subtle + 无阴影 + pad16 ──────────────┘ │
+├ ★ L1 唯一重点：上传区 ──────────────────────── mb=32 ──────────┤
+│ surface + 1px --border + --shadow-1 + pad24                    │
+│ 添加学习资料 --fs-h2 16/600                                    │
+│ 拖拽文件到此处，或点击上传 · 支持 md / pdf / docx               │
+│                    [学习时间 日期] [进度条] [选择文件] 主按钮   │
+│ dragging → 1px --brand-border + 极轻 --brand-soft 底           │
+├ L2 资料列表面板 (pad16 · 1px --border-subtle · 无阴影) ─────────┤
+│ panel-head 资料列表 16/600              共 N 份 --fs-caption   │
+│ 表头 h40 · 12/600 · 无底色 · padding 0 16                      │
+│ 行 h52 · 仅底 1px --border-subtle · hover --surface-sunken     │
+│ ☐ │文件名 主行/副行「格式 · 学习时间」                        │
+│   │● 解析状态 12px │● 生成状态 12px + pill + N 题 + L3 进度条  │
+│   │                          [1 个动态主操作] [⋯ 更多] 文字按钮 │
+│ batch-bar 仅在有勾选时以 L3 出现（--brand-soft + 左 2px）      │
+│ lg 保留 scroll-x 980 + sticky 表头/首列；md 以下转卡片列表      │
+└─────────────────────────────────────────────────────────────────┘</pre>
+        </div>
+
+        <div class="l1" style="margin-bottom:var(--space-4)">
+          <div class="wf-title">页面二 · 练习 /practice · setup　<span class="hint">同屏 3 段 · 一次确认 · 不分页</span></div>
+          <div class="wf-note">现状 2 列平铺 5 个 field 无先后；改为步骤指示 + 3 段分组 + 实时预估，字段变化即预估（debounce 300ms，aria-live polite），不增加点击次数。</div>
+          <pre class="wire">Content: max=--reading-max(720) 居中 · 上下留白 64
+┌ ★ L1 setup 配置卡 (pad24 · shadow-1 · 1px border · radius 12) ─┐
+│ ① 选范围 ── ② 题型与题量 ── ③ 确认                            │
+│   6px 点 + 12px 文字；当前 --brand，其余 --text-tertiary        │
+│ ── Step ①  分组标题 --fs-overline 11/600 ────────────────────── │
+│ 按学习时间 [8 预设下拉]        表单项间距 --space-3(12)        │
+│   └ custom → [日期范围] 展开 200ms                             │
+│ 按文档     [多选下拉]                                           │
+│ 范围       [☐ 只练错题本未掌握题]                              │
+│ ── Step ② ──────────────────────────────────────────────────── │
+│ 题型 [☐问答 ☐填空 ☐选择]   题量 [－] 10 [＋] (1–100)           │
+│ ── Step ③  setup-foot L3 内嵌 (--surface-sunken · pad12–16) ── │
+│ 本次将练习 N 题（匹配 M 题） · N/M tabular                     │
+│                              [确认开始] 主按钮 右对齐          │
+│                    N=0 → disabled +「放宽范围」文字按钮        │
+└────────────────────────────────────────────────────────────────┘</pre>
+        </div>
+
+        <div class="l1" style="margin-bottom:var(--space-4)">
+          <div class="wf-title">页面二 · 练习 /practice · practice　<span class="hint">题目聚焦 + 反馈四分区</span></div>
+          <div class="wf-note">现状 .feedback 一大块塞 9 类信息；改为 F0 → F1 → F2 → F3 顺序不可调换，参考答案与解析默认收起、200ms 展开，答案不与结论抢视觉。</div>
+          <pre class="wire">题目列 720 居中 │ 辅助区：xl/lg 右侧停靠栏 560（无 mask、不 trap）
+┌ L3 practice-head (h52) ───────────────────────────────────────┐
+│ 第 X / Y 题  14/600 tabular             [重新选题] 文字按钮   │
+├ L3 题号导航 ──────────────────────────────────────────────────┤
+│ [1][2][3]… 当前 --brand-soft+左2px；已答 6px success 点       │
+│ 视觉 32 / 热区 44；← → roving tabindex                        │
+├ ★ L1 题目卡 (pad24 · shadow-1 · 1px border · radius 12) ──────┤
+│ header [选择题 pill] 来源文档名 12px    [删除题目] 文字按钮    │
+│ 题干  --fs-h1 22/650 · 行高 ≥1.7 · --text-primary  ← 唯一焦点 │
+│ ── 作答区 L3 内嵌 (--surface-sunken) ──────────────────────── │
+│ 选择：选项行 radius 8 / 间距 12      其他：textarea rows=5    │
+│ [语音输入/停止识别/改文字] 文字按钮      [提交评分] 主按钮    │
+├ 反馈（250ms 单向减速进入，零回弹） ───────────────────────────┤
+│ F0 得分  L1 内顶栏：「N 分」22 tabular + ✓/✕ 图标 + 文字      │
+│          正确 左 3px --success；错误 左 3px --danger          │
+│          + 1px --danger-border 全框 · role=status aria-live   │
+│ F1 解析  L3 内嵌 · 默认收起：「解析 ＋」14/600                │
+│          内含 参考答案（默认收起）+ 解析正文 14/1.7           │
+│          ＋↔－ 150ms 交叉淡入 · 展开 200ms · aria-expanded    │
+│ F2 建议  L2 内嵌列表 · 默认展开：14/600「改进建议」          │
+│          正确点/遗漏点/不准确 = 6px 点 + 12px 文字            │
+│ F3 出处  L3 内嵌：14/600「出处」+ 文档名·章节 12px           │
+│          摘录 blockquote 左 2px --border-strong + [跳回原文 →]│
+│ ── 卡片底 actions：[下一题] [完成本轮] ───────────────────── │
+└───────────────────────────────────────────────────────────────┘
+区与区间距 --space-4(16) · 顺序：结论 → 依据 → 行动 → 溯源</pre>
+        </div>
+
+        <div class="l1" style="margin-bottom:var(--space-4)">
+          <div class="wf-title">页面三 · 题目复习 /question-review　<span class="hint">题干与答案视觉不可混淆</span></div>
+          <div class="wf-note">现状 n-collapse 的 title 直接是题干、展开后答案一股脑平铺；改为题干条 L1 浮起、答案区 L3 沉入，靠明度差 + 边框 + 缩进 16 + 字号四重差异区分，颜色不参与。</div>
+          <pre class="wire">Content: max 1120 · pad 32
+┌ page-head ── 右侧：[全部展开][全部收起] [去练习 →] 主按钮 ────┐
+├ L2 filters (pad16 · 1px --border-subtle · 无阴影) ─ mb=32 ────┤
+│ [文档▾][题型▾][掌握状态▾][搜索题干/答案…]  显示 N / M 题     │
+│ 控件间距 12 · 右计数 12px --text-tertiary                    │
+├ 区块间距 32 ───────────────────────────────────────────────────┤
+│┌ L2 group (pad16) ───────────────────────────────────────────┐│
+││ group-head 文档名 14/600              N 题 12px             ││
+││ ┌ ★ L1 题干条 (pad24 · shadow-1 · 1px border · radius 12) ┐││
+││ │ ● 已掌握(6px点+12px) │ 题干 --fs-h2 16/600 primary    │││
+││ │                     [＋/－] 展开控件        [⋯] 更多  │││
+││ │ ┌ L3 答案区 ────────────────────────────────────────┐│││
+││ │ │ 缩进 16 · 左 2px --border-strong ★                ││││
+││ │ │ --surface-sunken · 仅底 1px · 无阴影 · pad12–16   ││││
+││ │ │ 参考答案 / 解析 / 出处 三个 12/500 小节           ││││
+││ │ │ 正文 --fs-body-sm 13 · --text-secondary · 行高1.7 ││││
+││ │ │ ── L3 操作条右对齐 [编辑][标为掌握][删除 danger] ││││
+││ │ └── 默认收起 · 展开 200ms · aria-expanded/controls ─┘│││
+││ └──────────────── 题目条间距 16 ────────────────────────┘││
+│└────────────────────────────────────────────────────────────┘│
+编辑 Modal：radius-overlay 16 + shadow-3 + focus trap + Esc</pre>
+        </div>
+
+        <div class="card-grid" style="margin-bottom:var(--space-4)">
+          <div class="l2">
+            <div class="wf-title">术语页 · 闪卡与发音</div>
+            <p class="wf-note" style="margin-bottom:0">闪卡 = L1（pad24 / radius 12 / shadow-1 / 最小高 160）；列数 xl4 / lg3 / md2 / sm2 / xs1，gap 16。正面名称 16/600，背面释义 14/1.7 + 出处，单词另加音标。翻面 200–250ms 正反面 opacity 交叉淡入 + translateY(4px)，<strong style="color:var(--text-primary)">禁 3D 旋转</strong>。发音按钮 32px 圆形文字按钮、16px 线性喇叭、背面右下距边 16，热区透明扩展 44×44，aria-label「播放 ${word} 发音」。空态 40px 图标 + 64×64 sunken 底 + 16/600 标题 + 13/1.6 描述。</p>
+          </div>
+          <div class="l2">
+            <div class="wf-title">错题本 / 统计页 · 克制的数据</div>
+            <p class="wf-note" style="margin-bottom:0">错题本 xl/lg 两列：主列表 L2 + 辅复习队列 L2(320)，md 以下堆叠；行 L3 高 52、题干单行省略；掌握态左 3px success 实条 + ✓ + 文字。统计 2 stat-card = L2，数值 22/650 tabular、标签 11/600；分组用 segment tabs；两表行 52 / 头 40 / 无竖线无斑马；正确率用 tabular 数字 + 2px 水平条，薄弱点用 6px 点 + 12px 文字；<strong style="color:var(--text-primary)">不做饼图、渐变、多色图表</strong>；缺失数据显示「—」而非 0。</p>
+          </div>
+        </div>
+
+        <div class="subhead">组件清单与状态（33 项 · 实现验收清单）</div>
+        <div class="l1" style="padding:0;overflow-x:auto">
+          <table class="matrix">
+            <thead><tr><th>组件</th><th>层级 / 尺寸</th><th>状态覆盖</th><th>动效</th><th>a11y 要点</th></tr></thead>
+            <tbody>
+              <tr><td>按钮·主</td><td>36 高 / radius-control 8 / 14·600</td><td>default · hover(--brand-hover) · active(--brand-pressed) · disabled(--brand-soft + --text-disabled) · loading「处理中…」</td><td>150ms</td><td>原生 button · focus-visible --focus-ring · aria-busy</td></tr>
+              <tr><td>按钮·次</td><td>36 / 行内 28</td><td>default surface+--border · hover --surface-sunken · active --surface-hover · disabled · loading</td><td>150ms</td><td>同上；危险变体 --danger 文字</td></tr>
+              <tr><td>按钮·文字</td><td>行内 28 / 热区 44</td><td>default --text-secondary · hover --brand-text · active --text-primary · disabled · loading「…」</td><td>150ms</td><td>图标按钮 aria-label</td></tr>
+              <tr><td>输入框</td><td>40 高 / pad 0 12 / radius 8</td><td>default · hover(--border-strong) · focus(--brand + --focus-ring) · disabled · error(--danger-border + 12px 文案) · loading 2px 条</td><td>150 / 200</td><td>aria-invalid · aria-describedby · 错误文案 id</td></tr>
+              <tr><td>文本域</td><td>rows=5 / 行高 ≥1.7</td><td>同输入框 + 字数超限提示 + Ctrl+Enter 提交</td><td>150</td><td>label 关联 · 不与换行冲突</td></tr>
+              <tr><td>下拉 / 多选下拉</td><td>40 高 / 面板 shadow-3</td><td>default · hover · focus · selected(--brand-soft + 勾形图标) · disabled · error · empty「无匹配选项」</td><td>200ms</td><td>combobox · aria-expanded/controls/selected · ↑↓ Enter Esc · 关闭回焦</td></tr>
+              <tr><td>日期 / 日期范围</td><td>面板 shadow-3 / 单元格 32</td><td>today(--brand-border) · 范围(--brand-soft) · 选中(--brand + --brand-on) · 禁用 · 范围非法 error</td><td>200ms</td><td>role=dialog · 方向键 / Enter / Esc</td></tr>
+              <tr><td>复选框 / 单选</td><td>视觉 16 / 热区 44</td><td>default(--border-control) · hover · checked(--brand + ✓) · disabled · 组级 error「请至少选一项」</td><td>150ms</td><td>fieldset+legend · aria-checked · Space / ↑↓ roving</td></tr>
+              <tr><td>标签 pill（五型）</td><td>22 高 / radius-pill</td><td>中性 / 品牌 / success / danger / warning；disabled；selected 实心</td><td>150ms</td><td>状态点必须伴随 12px 文字</td></tr>
+              <tr><td>状态点</td><td>6px 点 + 12px 文字</td><td>中性 / info / success / danger / warning；跃迁 200ms；loading info + 2px 条</td><td>200ms</td><td>仅终态跃迁 aria-live，不每 2s 播报</td></tr>
+              <tr><td>卡片 L1</td><td>surface + 1px --border + shadow-1 + pad24 + radius 12</td><td>default · hover(shadow-2 + --border-strong) · loading(骨架覆盖 aria-busy) · empty(内嵌空状态)</td><td>150ms</td><td>可点卡片用 button/a 包裹</td></tr>
+              <tr><td>卡片 L2</td><td>surface + --border-subtle + 无阴影 + pad16</td><td>只读概览不加 hover 阴影 · selected 行 --brand-soft + 左 2px · 骨架行</td><td>150ms</td><td>纯展示不设 role</td></tr>
+              <tr><td>卡片 L3</td><td>--surface-sunken + 仅底 1px + pad12–16</td><td>default · hover · highlight(--brand-soft + 左 2px) · empty「暂无内容」</td><td>200ms</td><td>—</td></tr>
+              <tr><td>题目卡</td><td>L1 / 阅读区 720 / 题干 22·650</td><td>default · hover · 反馈三重编码 · loading(aria-busy + 反馈骨架) · error(答案保留 + 重试) · empty</td><td>反馈 250ms</td><td>结果 role=status aria-live · Tab 顺序固定</td></tr>
+              <tr><td>闪卡</td><td>L1 / 最小高 160</td><td>正面 · 背面(opacity 交叉) · focus · loading(骨架卡) · empty</td><td>200–250ms</td><td>role=button tabindex=0 · Enter/Space 翻面 · ←→ 切卡</td></tr>
+              <tr><td>弹窗 Modal</td><td>radius-overlay 16 + shadow-3 + mask</td><td>打开焦点入内 · 确认/取消按钮态 · 保存中… · 弹窗内 L3 错误条并保留输入</td><td>200ms</td><td>aria-modal · focus trap · Esc · 关闭回焦</td></tr>
+              <tr><td>抽屉 Drawer</td><td>桌面停靠 560 无 mask / 移动全屏</td><td>chunk hover · highlight · loading(chunk 骨架) · error · empty「没有找到本题的原文片段」</td><td>200ms</td><td>桌面不 trap；移动 trap + Esc + 返回焦点</td></tr>
+              <tr><td>Toast</td><td>radius-overlay 16 + shadow-3</td><td>info / success / danger · hover 暂停计时 · 可「撤销」· role=alert</td><td>200ms</td><td>不夺焦点、不自动移焦</td></tr>
+              <tr><td>空状态</td><td>40 图标 + 64×64 sunken 底 + 上下 64</td><td>自身即 empty；标题 16/600 · 描述 13/1.6 · 主按钮距描述 20</td><td>200ms</td><td>主按钮可 Tab 到达 · aria-live</td></tr>
+              <tr><td>骨架屏</td><td>--skeleton-base 块 / 与真实卡片等高</td><td>自身即 loading；1.4s 低频呼吸(1→0.6→1)；reduced-motion 静态</td><td>1.4s 循环</td><td>aria-hidden + 容器 aria-busy</td></tr>
+              <tr><td>进度条</td><td>2 / 4 / 6px · radius-pill</td><td>轨道 --surface-sunken · fill --brand / --success / --warning · indeterminate 省 valuenow · error --danger · 0% 显示空轨道</td><td>250ms</td><td>role=progressbar + aria-valuenow</td></tr>
+              <tr><td>表格</td><td>行 52 / 头 40 / pad 0 16 / 仅底 1px</td><td>hover --surface-sunken · selected --brand-soft+左2px · 骨架行 · 行内 danger 点 · empty(上下64)</td><td>150ms</td><td>th scope · 横滚容器 tabindex=0 · aria-busy</td></tr>
+              <tr><td>列表行 / 折叠面板</td><td>L3 高 52 / 头 52</td><td>hover · 掌握态左 3px success + ✓ + 文字 · 展开 aria-expanded + ＋↔－ · 空「暂无内容」</td><td>图标150 / 展开200</td><td>头为原生 button · aria-controls</td></tr>
+              <tr><td>标签页 Tabs</td><td>segment 36 / radius 8</td><td>选中 --brand-soft + 底 2px --brand · hover · disabled · tab 内骨架 · panel 空态</td><td>200ms</td><td>tablist/tab/tabpanel · ←→ roving · aria-selected</td></tr>
+              <tr><td>题号导航</td><td>视觉 32 / 热区 44</td><td>当前 --brand-soft+左2px · 已答 6px success · 待评分 warning · 0 题不渲染</td><td>150ms</td><td>aria-label「第 N 题，已答/未答」· aria-current · ←→ 切题</td></tr>
+              <tr><td>TTS 发音按钮</td><td>32 圆 / 16 线性喇叭 / 热区 44</td><td>default --text-secondary · hover --surface-hover · focus ring · loading 静态「…」 · error Toast + 重试 · disabled</td><td>150 / 200</td><td>aria-label「播放 ${word} 发音」· aria-busy · 不自动播放不抢焦点</td></tr>
+              <tr><td>拖拽上传区</td><td>L1 pad24</td><td>default · hovering 文字提示 · is-active(--brand-border + --brand-soft) · 上传中禁重复拖入 · error · empty 引导</td><td>200ms</td><td>role=button tabindex=0 · Enter/Space 选文件 · dragging 用文字提示</td></tr>
+              <tr><td>主题切换开关</td><td>32 高 / pill</td><td>aria-pressed / role=switch · hover · focus</td><td><strong style="color:var(--text-primary)">0ms 瞬时</strong></td><td>aria-checked「深色主题」· 首屏无 FOUC</td></tr>
+              <tr><td>来源引用块 / 得分显示</td><td>L3 左 2px --border-strong / 22 tabular</td><td>highlight · empty「暂无出处」/ 正确 ✓+左3px success、错误 ✕+左3px danger+全框 · 评分中不显示得分</td><td>200 / 250ms</td><td>blockquote+cite · role=status aria-live「本题得 N 分，判定正确」</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint" style="margin-top:var(--space-3);line-height:1.7">通用规则：所有可聚焦组件一律 <span class="mono">--focus-ring</span>；disabled 用 <span class="mono">--text-disabled</span> 而非整体 opacity；loading 禁旋转 spinner；hover 150 / 展开·Toast·下拉 200 / 页面进入·闪卡·进度·反馈 250；<span class="mono">prefers-reduced-motion</span> 全部归零；禁 <span class="mono">transition: all</span>。完整 33×8 态矩阵、6 页四态矩阵与响应式/a11y 清单见《设计规范-v2.md》。</p>
+      </section>
+
+      <div class="foot">UI 设计全栈专家团 · 视觉方向（米拉）/ 体验规范（优希）/ 前端落地蓝图（睿克斯）· 主理人汇编 · 本页为风格确认稿，未修改任何前端源码</div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var label = document.getElementById('themeLabel');
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    label.textContent = next === 'dark' ? '深色' : '浅色';
+    renderSwatches();
+  });
+
+  var neutral = [
+    ['--canvas','页面最底层背景'], ['--surface','卡片 / 面板 / 侧栏'],
+    ['--surface-raised','弹窗 / 下拉 / Toast'], ['--surface-sunken','输入底 / 引用 / 骨架'],
+    ['--surface-hover','行 / 菜单 hover'], ['--border-subtle','行分隔线'],
+    ['--border','卡片默认描边'], ['--border-strong','hover 描边'],
+    ['--border-control','输入控件边界'], ['--text-primary','标题 / 题干 / 正文'],
+    ['--text-secondary','承载信息的辅助文字'], ['--text-tertiary','元信息 / 图标'],
+    ['--text-disabled','禁用态']
+  ];
+  var brand = [
+    ['--brand','主按钮 / 进度 / 选中'], ['--brand-hover','hover'], ['--brand-pressed','active'],
+    ['--brand-soft','选中底 / focus 环'], ['--brand-border','选中描边'],
+    ['--brand-on','实心填充上的文字'], ['--brand-text','深底链接 / 图标']
+  ];
+  var func = [
+    ['--success','正确 / 已掌握'], ['--success-soft','正确底'],
+    ['--danger','错误 / 失败'], ['--danger-soft','错误底'],
+    ['--warning','待复习 / 解析中'], ['--warning-soft','待复习底'],
+    ['--warning-strong','warning 文字'], ['--brand-ring','focus 环']
+  ];
+
+  function hexOf(name) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    if (v.indexOf('var(') === 0 || v.indexOf('rgb') === 0 || v === '') return v;
+    return v.toUpperCase();
+  }
+  function renderSwatches() {
+    [['swatchNeutral', neutral], ['swatchBrand', brand], ['swatchFunc', func]].forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      el.innerHTML = pair[1].map(function (item) {
+        var val = hexOf(item[0]);
+        return '<div class="swatch"><div class="chip" style="background:var(' + item[0] + ')"></div>' +
+          '<div class="meta"><div class="name">' + item[0] + '</div>' +
+          '<div class="val">' + val + '</div><div class="use">' + item[1] + '</div></div></div>';
+      }).join('');
+    });
+  }
+  renderSwatches();
+
+  var spaces = [['--space-1',4],['--space-2',8],['--space-3',12],['--space-4',16],['--space-5',20],
+    ['--space-6',24],['--space-8',32],['--space-10',40],['--space-12',48],['--space-16',64]];
+  document.getElementById('spaceRows').innerHTML = spaces.map(function (s) {
+    return '<div class="space-row"><span class="space-name">' + s[0] + '</span>' +
+      '<span class="space-bar" style="width:' + Math.min(s[1] * 4, 260) + 'px"></span>' +
+      '<span class="space-val">' + s[1] + 'px</span></div>';
+  }).join('');
+
+  var toggle = document.getElementById('answerToggle');
+  var body = document.getElementById('answerBody');
+  var icon = document.getElementById('answerIcon');
+  toggle.addEventListener('click', function () {
+    var open = body.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    icon.innerHTML = open ? '<path d="M5 12h14"/>' : '<path d="M12 5v14M5 12h14"/>';
+  });
+
+  var flash = document.getElementById('flashCard');
+  function flip() { flash.classList.toggle('flipped'); }
+  flash.addEventListener('click', flip);
+  flash.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.sidenav a'));
+  links.forEach(function (a) {
+    a.addEventListener('click', function () {
+      links.forEach(function (x) { x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
