@@ -1,0 +1,36 @@
+[
+  {
+    "id": 9000001,
+    "format": "md",
+    "uploaded_at": "2026-11-26T22:00:04",
+    "parse_status": "parsed",
+    "chunk_count": 0,
+    "generation_mode": null,
+    "created_at": "2026-11-26T22:00:04",
+    "size_bytes": 0,
+    "filename": "面试宝典-全量题库",
+    "stored_path": "external/baodian-interview-handbook",
+    "study_time": null,
+    "generation_status": "completed",
+    "error_message": null,
+    "user_id": 1,
+    "updated_at": "2026-12-03T16:31:13"
+  },
+  {
+    "id": 9000012,
+    "format": "md",
+    "uploaded_at": "2026-12-01T20:34:58",
+    "parse_status": "parsed",
+    "chunk_count": 0,
+    "generation_mode": null,
+    "created_at": "2026-12-01T20:34:58",
+    "size_bytes": 0,
+    "filename": "面试宝典1016-全量题库",
+    "stored_path": "external/mianshi1016-interview-handbook",
+    "study_time": null,
+    "generation_status": "completed",
+    "error_message": null,
+    "user_id": 1,
+    "updated_at": "2026-12-03T16:31:13"
+  }
+]

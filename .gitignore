@@ -24,6 +24,10 @@ data/
 *.db
 *.sqlite3
 
+# 随仓库分发的宝典种子（精简结构化数据，不含密钥/音频/用户进度）
+!backend/app/seed_data/
+!backend/app/seed_data/**
+
 # 编辑器
 .vscode/
 .idea/

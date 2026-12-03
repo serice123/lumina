@@ -11,7 +11,8 @@ from app.api.review_plan_routes import review_plan_router
 from app.api.routes import api_router
 from app.core.config import settings
 
-# 启动时把已生成的宝典面试题加载进内存题库；文件不存在时静默跳过。
+# 仓库自带的宝典种子和旧版离线题库都会在导入 routes 时处理。
+# 这里保留旧注释仅为说明历史链路。
 try:
     from app.seed_baodian import load_seed
     _seeded = load_seed(routes.DOCS, routes.QUESTIONS)

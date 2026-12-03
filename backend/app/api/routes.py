@@ -23,6 +23,7 @@ from fastapi import APIRouter, File, Form, Query, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 
 from app.core.config import settings
+from app.seed_handbooks import load_seed as load_handbook_seed
 from app.db_store import (
     load_from_db,
     sync_from_db,
@@ -1861,6 +1862,7 @@ if os.environ.get("STUDY_REVIEW_TEST_MODE") == "1":
     _seed()
 else:
     try:
+        load_handbook_seed()
         load_from_db(sys.modules[__name__])
         if settings.enable_demo_seed and not DOCS and not QUESTIONS:
             _seed()

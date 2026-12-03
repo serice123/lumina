@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "study-review-baodian-seed",
+  "description": "Interview questions plus terminology and word cards bundled with the repository. Imported idempotently at API startup.",
+  "counts": {
+    "documents": 2,
+    "questions": 753,
+    "terms": 44,
+    "words": 29
+  },
+  "documents_file": "documents.json",
+  "questions_file": "questions.jsonl",
+  "terms_file": "terms.jsonl",
+  "words_file": "words.jsonl"
+}

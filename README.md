@@ -102,6 +102,15 @@ npm run dev
 
 题库以进程内 dict 为真相源，后端必须单 worker 运行。Milvus 未配置时服务层自动降级为内存占位，不阻塞启动。
 
+仓库自带 `backend/app/seed_data/` 宝典种子。后端启动时会自动把缺失的 documents、questions、terms、words 幂等写入 MySQL，已有行不会被覆盖，所以本地答题进度和手工修改会保留。术语和单词来自术语宝典，随启动一起进入术语卡和单词卡。设置 `STUDY_REVIEW_DISABLE_HANDBOOK_SEED=1` 可关闭自动导入。
+
+如需重新生成种子文件，先在包含完整数据的本机执行：
+
+```bash
+cd backend
+.venv/Scripts/python.exe scripts/export_handbook_seed.py
+```
+
 健康检查：http://127.0.0.1:8000/api/health
 
 ### 4. 使用流程
